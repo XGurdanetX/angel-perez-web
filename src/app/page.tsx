@@ -1,66 +1,85 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+'use client';
+
+import Hero from '@/components/Hero';
+import Navbar from '@/components/Navbar';
+import Services from '@/components/Services';
+import About from '@/components/About';
+import TechStack from '@/components/TechStack';
+import Experience from '@/components/Experience';
+import Contact from '@/components/Contact';
+import Cart from '@/components/Cart';
+import Footer from '@/components/Footer';
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main style={{ background: '#020617', color: '#f1f5f9', overflowX: 'hidden', minHeight: '100vh' }}>
+      {/* Navbar fijo — ocupa var(--header-h) = 80px */}
+      <Navbar />
+      {/* Cart drawer (overlay) */}
+      <Cart />
+
+      {/* Compensación del header fijo */}
+      <div style={{ paddingTop: '80px' }}>
+        {/* 1. Hero */}
+        <Hero />
+
+        {/* 2. Franja de cita corporativa */}
+        <div style={{
+          background: '#1e293b',
+          borderTop: '1px solid rgba(148,163,184,0.1)',
+          borderBottom: '1px solid rgba(148,163,184,0.1)',
+          padding: '64px 0',
+          textAlign: 'center',
+          position: 'relative',
+          zIndex: 20,
+        }}>
+          <div className="container">
+            <p style={{
+              fontSize: 'clamp(18px, 2.5vw, 28px)',
+              fontWeight: 900,
+              fontStyle: 'italic',
+              textTransform: 'uppercase',
+              letterSpacing: '-0.02em',
+              color: '#cbd5e1',
+              maxWidth: '900px',
+              margin: '0 auto',
+              lineHeight: 1.4,
+            }}>
+              "Transformamos la complejidad tecnológica en{' '}
+              <span style={{
+                color: '#020617',
+                background: '#ffffff',
+                padding: '2px 12px',
+                borderRadius: '4px',
+                display: 'inline-block',
+                transform: 'rotate(-1.5deg)',
+                boxShadow: '0 0 20px rgba(255,255,255,0.3)',
+              }}>
+                ventaja competitiva
+              </span>{' '}
+              para tu negocio."
+            </p>
+          </div>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+
+        {/* 3. Servicios */}
+        <Services />
+
+        {/* 4. Sobre mí */}
+        <About />
+
+        {/* 5. Stack tecnológico */}
+        <TechStack />
+
+        {/* 6. Experiencia */}
+        <Experience />
+
+        {/* 7. Contacto */}
+        <Contact />
+      </div>
+
+      {/* Footer */}
+      <Footer />
+    </main>
   );
 }

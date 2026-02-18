@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Angel Pérez — Sitio Web Profesional
 
-## Getting Started
+Sitio web de portafolio y servicios para **Angel Jesús Pérez Velásquez**, Ingeniero en Sistemas y Consultor TI Senior.
 
-First, run the development server:
+## 🚀 Stack Tecnológico
+
+- **Framework:** Next.js 16 (App Router)
+- **Lenguaje:** TypeScript
+- **Estilos:** CSS inline + globals.css (sin Tailwind)
+- **Animaciones:** Framer Motion
+- **Iconos:** Lucide React
+- **Fuente:** Montserrat (Google Fonts via next/font)
+- **Deploy:** Vercel
+
+## 📦 Instalación local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🏗️ Build de producción
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## 📁 Estructura del proyecto
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/
+│   ├── globals.css       # Sistema de diseño CSS
+│   ├── layout.tsx        # Layout raíz con fuente Montserrat
+│   └── page.tsx          # Página principal
+├── components/
+│   ├── Navbar.tsx        # Navegación fija con scroll suave
+│   ├── Hero.tsx          # Sección hero con CTA a WhatsApp
+│   ├── Services.tsx      # Catálogo de servicios con carrito
+│   ├── About.tsx         # Perfil ejecutivo con foto
+│   ├── TechStack.tsx     # Stack tecnológico
+│   ├── Experience.tsx    # Timeline de experiencia
+│   ├── Contact.tsx       # Formulario de contacto
+│   ├── Footer.tsx        # Pie de página
+│   └── Cart.tsx          # Carrito de servicios
+└── lib/
+    └── context/
+        └── CartContext.tsx  # Estado global del carrito
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🌐 Deploy en Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+El proyecto está configurado para deploy automático en Vercel.
+Conecta el repositorio GitHub a Vercel y el deploy se realiza automáticamente en cada push a `master`.
